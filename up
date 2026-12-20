@@ -3,9 +3,9 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MIGRATIONS_DIR="$ROOT_DIR/migrations"
-STATE_FILE="$ROOT_DIR/.applied_migrations"
+STATE_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles-up/applied_migrations"
 
-mkdir -p "$MIGRATIONS_DIR"
+mkdir -p "$(dirname "$STATE_FILE")"
 touch "$STATE_FILE"
 
 shopt -s nullglob
