@@ -1,8 +1,8 @@
 #!/bin/sh
 set -eu
 
-REPO_URL="https://github.com/CatalinPlesu/Fedora.git"
-DEST="$HOME/Fedora"
+REPO_URL="https://github.com/CatalinPlesu/setup.git"
+DEST="$HOME/prj/setup"
 
 if ! command -v git >/dev/null 2>&1; then
   echo "installing git"

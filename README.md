@@ -3,12 +3,12 @@
 Personal Fedora setup, applied as ordered, idempotent migrations.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/CatalinPlesu/Fedora/master/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/CatalinPlesu/setup/master/install.sh | sh
 ```
 
 - needs only `curl` (already present on Fedora) and a sudo-capable user; `git` is installed if missing
-- clones this repo to `~/Fedora` and runs `./up`
-- re-running it (or `~/Fedora/up` later) applies only new or changed migrations
+- clones this repo to `~/prj/setup` and runs `./up`
+- re-running it (or `~/prj/setup/up` later) applies only new or changed migrations
 
 Requires Fedora (KDE Plasma for migrations 016/018/020; they no-op elsewhere).
 
