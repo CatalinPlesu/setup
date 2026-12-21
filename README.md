@@ -7,6 +7,7 @@ curl -fsSL https://raw.githubusercontent.com/CatalinPlesu/setup/master/install.s
 ```
 
 - needs only `curl` (already present on Fedora) and a sudo-capable user; `git` is installed if missing
+- shows what it will do and asks for Enter before running anything (auto-proceeds without a terminal); the sudo password is asked a few times during the dnf phases
 - clones this repo to `~/prj/setup` and runs `./up`
 - re-running it (or `~/prj/setup/up` later) applies only new or changed migrations
 
