@@ -3,20 +3,60 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MIGRATIONS_DIR="$ROOT_DIR/migrations"
-STATE_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles-up/applied_migrations"
+STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles-up"
+STATE_FILE="$STATE_DIR/applied_migrations"
+SNAP_DIR="$STATE_DIR/applied"
 
-mkdir -p "$(dirname "$STATE_FILE")"
+mkdir -p "$STATE_DIR" "$SNAP_DIR"
 touch "$STATE_FILE"
 
+# ---------------------------------------------------------------------------
+# Upgrade legacy state (name-only lines) to "name hash" + content snapshot.
+# Assumes the on-disk file is the version that was applied.
+# ---------------------------------------------------------------------------
+if grep -qvE '^[^[:space:]]+[[:space:]][0-9a-f]{64}$' "$STATE_FILE"; then
+  : > "$STATE_FILE.tmp"
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    [[ -z "$line" ]] && continue
+    if [[ "$line" =~ ^[^[:space:]]+[[:space:]][0-9a-f]{64}$ ]]; then
+      echo "$line" >> "$STATE_FILE.tmp"
+    elif [[ -f "$MIGRATIONS_DIR/$line" ]]; then
+      echo "$line $(sha256sum "$MIGRATIONS_DIR/$line" | cut -d' ' -f1)" >> "$STATE_FILE.tmp"
+      cp -a "$MIGRATIONS_DIR/$line" "$SNAP_DIR/$line"
+    fi
+  done < "$STATE_FILE"
+  mv "$STATE_FILE.tmp" "$STATE_FILE"
+fi
+
+# ---------------------------------------------------------------------------
+# Apply migrations. A migration is re-applied (with a diff shown) whenever its
+# content changed since it was last applied. Migrations are written to be
+# idempotent, so re-applying is safe.
+# ---------------------------------------------------------------------------
 shopt -s nullglob
 for migration in "$MIGRATIONS_DIR"/*.sh; do
   name="$(basename "$migration")"
-  if grep -Fxq "$name" "$STATE_FILE"; then
+  hash="$(sha256sum "$migration" | cut -d' ' -f1)"
+  recorded="$(awk -v n="$name" '$1 == n {h=$2} END{print h}' "$STATE_FILE")"
+
+  if [[ "$recorded" == "$hash" ]]; then
     echo "skip: $name"
     continue
   fi
-  echo "apply: $name"
+
+  if [[ -n "$recorded" ]]; then
+    echo "changed: $name — content differs from the applied version:"
+    diff -u "$SNAP_DIR/$name" "$migration" | sed 's/^/    /' || true
+    echo "re-applying: $name"
+  else
+    echo "apply: $name"
+  fi
+
   bash "$migration"
-  echo "$name" >> "$STATE_FILE"
+
+  cp -a "$migration" "$SNAP_DIR/$name"
+  awk -v n="$name" '$1 != n' "$STATE_FILE" > "$STATE_FILE.tmp"
+  mv "$STATE_FILE.tmp" "$STATE_FILE"
+  echo "$name $hash" >> "$STATE_FILE"
   echo "done: $name"
 done
