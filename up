@@ -34,6 +34,7 @@ fi
 # idempotent, so re-applying is safe.
 # ---------------------------------------------------------------------------
 shopt -s nullglob
+FAILED=0
 for migration in "$MIGRATIONS_DIR"/*.sh; do
   name="$(basename "$migration")"
   hash="$(sha256sum "$migration" | cut -d' ' -f1)"
@@ -52,11 +53,15 @@ for migration in "$MIGRATIONS_DIR"/*.sh; do
     echo "apply: $name"
   fi
 
-  bash "$migration"
-
-  cp -a "$migration" "$SNAP_DIR/$name"
-  awk -v n="$name" '$1 != n' "$STATE_FILE" > "$STATE_FILE.tmp"
-  mv "$STATE_FILE.tmp" "$STATE_FILE"
-  echo "$name $hash" >> "$STATE_FILE"
-  echo "done: $name"
+  if bash "$migration"; then
+    cp -a "$migration" "$SNAP_DIR/$name"
+    awk -v n="$name" '$1 != n' "$STATE_FILE" > "$STATE_FILE.tmp"
+    mv "$STATE_FILE.tmp" "$STATE_FILE"
+    echo "$name $hash" >> "$STATE_FILE"
+    echo "done: $name"
+  else
+    echo "failed: $name — fix and re-run, it will be retried"
+    FAILED=1
+  fi
 done
+exit $FAILED

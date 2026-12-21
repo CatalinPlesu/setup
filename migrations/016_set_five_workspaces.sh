@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+command -v kwriteconfig6 >/dev/null 2>&1 || exit 0
+
 TAB=$'\t'
 KG="$HOME/.config/kglobalshortcutsrc"
 

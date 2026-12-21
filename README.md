@@ -1,0 +1,45 @@
+# Fedora
+
+Personal Fedora setup, applied as ordered, idempotent migrations.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/CatalinPlesu/Fedora/master/install.sh | sh
+```
+
+- needs only `curl` (already present on Fedora) and a sudo-capable user; `git` is installed if missing
+- clones this repo to `~/Fedora` and runs `./up`
+- re-running it (or `~/Fedora/up` later) applies only new or changed migrations
+
+Requires Fedora (KDE Plasma for migrations 016/018/020; they no-op elsewhere).
+
+## Migrations
+
+| # | what |
+|---|------|
+| 001 | KeePassXC |
+| 002 | dev tools (git, curl, ripgrep, fd, jq, neovim, helix, …) |
+| 003 | CLI tools (fish, starship, atuin, zoxide, mise, fzf, bat, gh, …) |
+| 004 | deploys `~/.config` from [CatalinPlesu/dotfiles](https://github.com/CatalinPlesu/dotfiles) |
+| 005 | keyd (Alt↔Super swap), `/etc/keyd` → `~/.config/keyd` |
+| 006 | Waterfox + Helium (Firefox removed) |
+| 007 | fish as default shell |
+| 008 | kitty |
+| 009 | Syncthing (user service) |
+| 010 | desktop apps (flameshot, qbittorrent, krita, calibre, fonts, …) |
+| 011 | Flathub + flatpak apps |
+| 012 | git identity + aliases |
+| 013 | nix + nixpkgs packages (gitu, forgejo-cli) |
+| 014 | OpenCode |
+| 015 | dust |
+| 016 | 5 workspaces + Super-based shortcuts (Super+N switch, Super+Shift+N move, Super+[ ] , Super+Q, Super+Enter kitty, Super+B Waterfox) |
+| 017 | yazi (COPR) |
+| 018 | Print → Flameshot capture |
+| 020 | KRunner on Super+Space |
+
+## Workflow
+
+Each migration runs once in filename order; its content hash is recorded in
+`~/.local/state/dotfiles-up/applied_migrations` with a snapshot. Edit a
+migration and `./up` shows the diff and re-applies just that one — migrations
+are idempotent, so this is safe. A failed migration doesn't block the rest;
+it is retried on the next run.

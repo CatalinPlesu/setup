@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+command -v kwriteconfig6 >/dev/null 2>&1 || exit 0
+
 kwriteconfig6 --file ~/.config/kglobalshortcutsrc --group "org.kde.krunner.desktop" --key "_launch" "Meta+Space"$'\t'"Meta,Alt+Space"$'\t'"Meta,KRunner"
 
 if [[ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ]]; then

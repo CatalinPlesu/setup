@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+command -v kwriteconfig6 >/dev/null 2>&1 || exit 0
+
 KG="$HOME/.config/kglobalshortcutsrc"
 
 kwriteconfig6 --file "$KG" --group "org.kde.spectacle.desktop" --key "RectangularRegionScreenShot" "none,none,Capture Rectangular Region"
