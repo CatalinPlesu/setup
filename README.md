@@ -36,6 +36,7 @@ Requires Fedora (KDE Plasma for migrations 016/018/020; they no-op elsewhere).
 | 017 | yazi (COPR) |
 | 018 | Print → Flameshot capture |
 | 020 | KRunner on Super+Space |
+| 022 | podman-restart service + linger (containers and user services survive reboot/logout) |
 
 ## Workflow
 
