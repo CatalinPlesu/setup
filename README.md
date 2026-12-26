@@ -40,6 +40,7 @@ Requires Fedora (KDE Plasma for migrations 016/018/020; they no-op elsewhere).
 | 023 | RPM Fusion (free+nonfree) + full ffmpeg (replaces ffmpeg-free) + GStreamer H.264 codecs |
 | 024 | RustDesk (latest release RPM) + `rustdesk.service` enabled at boot |
 | 025 | Tailscale + `tailscaled` enabled, `up --accept-routes` (accepts subnet-router routes) |
+| 026 | Handy dictation (nix profile) + `wtype` for Wayland typing; shortcut set in Handy's UI |
 
 ## Workflow
 
