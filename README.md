@@ -38,6 +38,7 @@ Requires Fedora (KDE Plasma for migrations 016/018/020; they no-op elsewhere).
 | 020 | KRunner on Super+Space |
 | 022 | podman-restart service + linger (containers and user services survive reboot/logout) |
 | 023 | RPM Fusion (free+nonfree) + full ffmpeg (replaces ffmpeg-free) + GStreamer H.264 codecs |
+| 024 | RustDesk (latest release RPM) + `rustdesk.service` enabled at boot |
 
 ## Workflow
 
