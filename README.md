@@ -49,3 +49,11 @@ Each migration runs once in filename order; its content hash is recorded in
 migration and `./up` shows the diff and re-applies just that one — migrations
 are idempotent, so this is safe. A failed migration doesn't block the rest;
 it is retried on the next run.
+
+Step 0, before any migration, `./up` refreshes installed software on every
+run: `dnf upgrade`, `flatpak update` and `nix profile upgrade '.*'`
+(re-resolves past the nixpkgs lock) — then frees space: `dnf clean all`,
+`flatpak uninstall --unused`, `nix-collect-garbage -d` (old profile
+generations gone, so nix rollbacks don't survive a run). Each step only runs
+when its tool is present, and a failure there is reported but doesn't fail
+the run.

@@ -11,6 +11,32 @@ mkdir -p "$STATE_DIR" "$SNAP_DIR"
 touch "$STATE_FILE"
 
 # ---------------------------------------------------------------------------
+# Step 0: refresh installed software: dnf, flatpak and the nix profile. Not
+# tracked by the migration state — always runs first, only when the tool is
+# present, and a failure here doesn't fail the run.
+# ---------------------------------------------------------------------------
+if command -v dnf >/dev/null 2>&1; then
+  echo "update: dnf upgrade"
+  sudo dnf upgrade -y || echo "warn: dnf upgrade failed, continuing"
+  sudo dnf clean all || echo "warn: dnf clean failed, continuing"
+fi
+
+if command -v flatpak >/dev/null 2>&1; then
+  echo "update: flatpak"
+  flatpak update -y || echo "warn: flatpak update failed, continuing"
+  flatpak uninstall --unused -y || echo "warn: flatpak unused cleanup failed, continuing"
+fi
+
+if command -v nix >/dev/null 2>&1; then
+  if [[ -n "$(nix profile list 2>/dev/null)" ]]; then
+    echo "update: nix profile"
+    nix profile upgrade '.*' || echo "warn: nix profile upgrade failed, continuing"
+  fi
+  echo "update: nix store gc"
+  nix-collect-garbage -d || echo "warn: nix store gc failed, continuing"
+fi
+
+# ---------------------------------------------------------------------------
 # Upgrade legacy state (name-only lines) to "name hash" + content snapshot.
 # Assumes the on-disk file is the version that was applied.
 # ---------------------------------------------------------------------------
