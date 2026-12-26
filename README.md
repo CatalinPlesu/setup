@@ -41,6 +41,9 @@ Requires Fedora (KDE Plasma for migrations 016/018/020; they no-op elsewhere).
 | 024 | RustDesk (latest release RPM) + `rustdesk.service` enabled at boot |
 | 025 | Tailscale + `tailscaled` enabled, `up --accept-routes` (accepts subnet-router routes) |
 | 026 | Handy dictation (nix profile) + `wtype` for Wayland typing; shortcut set in Handy's UI |
+| 027 | Antigravity CLI (nix profile) |
+| 028 | kubectl (Fedora `kubernetes1.XX-client`, minor pinned) |
+| 029 | tokei |
 
 ## Workflow
 
