@@ -44,6 +44,7 @@ Requires Fedora (KDE Plasma for migrations 016/018/020; they no-op elsewhere).
 | 027 | Antigravity CLI (nix profile) |
 | 028 | kubectl (Fedora `kubernetes1.XX-client`, minor pinned) |
 | 029 | tokei |
+| 030 | Supersonic music player (Flatpak) |
 
 ## Workflow
 
