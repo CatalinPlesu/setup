@@ -45,8 +45,11 @@ Requires Fedora (KDE Plasma for migrations 016/018/020; they no-op elsewhere).
 | 028 | kubectl (Fedora `kubernetes1.XX-client`, minor pinned) |
 | 029 | tokei |
 | 030 | Supersonic music player (Flatpak) |
-| 031 | Godots game engine manager (Flatpak) |
+| 031 | ~~Godots game engine manager (Flatpak)~~ (removed in 033) |
 | 032 | .NET SDK 11 |
+| 033 | remove Godots (Flatpak) + its data |
+| 034 | .NET SDK 10 (for Godot 4.8 C#, alongside 11) |
+| 035 | Godot 4.8 stable (.NET/mono) from the official release (`~/.local/bin/godot`) |
 
 ## Workflow
 
