@@ -46,6 +46,7 @@ Requires Fedora (KDE Plasma for migrations 016/018/020; they no-op elsewhere).
 | 029 | tokei |
 | 030 | Supersonic music player (Flatpak) |
 | 031 | Godots game engine manager (Flatpak) |
+| 032 | .NET SDK 11 |
 
 ## Workflow
 
