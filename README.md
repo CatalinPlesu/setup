@@ -50,6 +50,7 @@ Requires Fedora (KDE Plasma for migrations 016/018/020; they no-op elsewhere).
 | 033 | remove Godots (Flatpak) + its data |
 | 034 | .NET SDK 10 (for Godot 4.8 C#, alongside 11) |
 | 035 | Godot 4.8 stable (.NET/mono) from the official release (`~/.local/bin/godot`) |
+| 036 | OpenBao CLI (`bao`) |
 
 ## Workflow
 
