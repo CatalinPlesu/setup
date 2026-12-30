@@ -51,6 +51,7 @@ Requires Fedora (KDE Plasma for migrations 016/018/020; they no-op elsewhere).
 | 034 | .NET SDK 10 (for Godot 4.8 C#, alongside 11) |
 | 035 | Godot 4.8 stable (.NET/mono) from the official release (`~/.local/bin/godot`) |
 | 036 | OpenBao CLI (`bao`) |
+| 037 | Grafana Alloy (`nixpkgs#grafana-alloy`) |
 
 ## Workflow
 
