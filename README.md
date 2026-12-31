@@ -54,6 +54,7 @@ Requires Fedora (KDE Plasma for migrations 016/018/020; they no-op elsewhere).
 | 037 | Grafana Alloy (`nixpkgs#grafana-alloy`) |
 | 038 | Pinta image editor (Flatpak) |
 | 039 | remove Krita |
+| 040 | remove helix + tree-sitter-cli, prune unused deps (dnf autoremove) |
 
 ## Workflow
 
