@@ -26,7 +26,7 @@ Requires Fedora (KDE Plasma for migrations 016/018/020; they no-op elsewhere).
 | 007 | fish as default shell |
 | 008 | kitty |
 | 009 | Syncthing (user service) |
-| 010 | desktop apps (flameshot, qbittorrent, krita, calibre, fonts, …) |
+| 010 | desktop apps (flameshot, qbittorrent, calibre, fonts, … — krita removed in 039) |
 | 011 | Flathub + flatpak apps |
 | 012 | git identity + aliases |
 | 013 | nix + nixpkgs packages (gitu, forgejo-cli) |
@@ -53,6 +53,7 @@ Requires Fedora (KDE Plasma for migrations 016/018/020; they no-op elsewhere).
 | 036 | OpenBao CLI (`bao`) |
 | 037 | Grafana Alloy (`nixpkgs#grafana-alloy`) |
 | 038 | Pinta image editor (Flatpak) |
+| 039 | remove Krita |
 
 ## Workflow
 
