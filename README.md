@@ -52,6 +52,7 @@ Requires Fedora (KDE Plasma for migrations 016/018/020; they no-op elsewhere).
 | 035 | Godot 4.8 stable (.NET/mono) from the official release (`~/.local/bin/godot`) |
 | 036 | OpenBao CLI (`bao`) |
 | 037 | Grafana Alloy (`nixpkgs#grafana-alloy`) |
+| 038 | Pinta image editor (Flatpak) |
 
 ## Workflow
 
